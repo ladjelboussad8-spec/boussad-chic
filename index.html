@@ -544,8 +544,15 @@ function renderProducts(){
           :'BOUSSAD CHIC'}
 
         ${p.pinned?`
-          <span style="position:absolute;top:8px;right:8px;background:#d4af37;color:#222;padding:5px 10px;border-radius:15px;">📌 مثبت</span>
-        `:''}
+  <span style="position:absolute;top:12px;right:12px;
+    background:rgba(255,255,255,0.35);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    color:#222;
+    padding:10px;
+    border-radius:50%;
+    font-size:20px;">📌</span>
+`:''}
 
         ${photos.length>1?`
           <button type="button" onclick="changeProductImage('${p.id}',-1)"
