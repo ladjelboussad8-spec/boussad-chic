@@ -553,22 +553,25 @@ function openProductImage(productId,startIndex=0){
   const close=document.createElement('button');
   close.textContent='✕';
   close.style.cssText=`
-    position:absolute;top:18px;right:18px;
-    color:white;background:#3338;border:0;
-    border-radius:50%;width:45px;height:45px;
-    font-size:25px;
-  `;
+  position:absolute;top:18px;right:18px;
+  color:white;
+  background:transparent;
+  border:0;
+  font-size:35px;
+`;
 
   function makeArrow(symbol,side){
     const btn=document.createElement('button');
     btn.textContent=symbol;
     btn.style.cssText=`
-      position:absolute;${side}:12px;top:50%;
-      transform:translateY(-50%);
-      color:white;background:#3339;
-      border:0;border-radius:50%;
-      width:48px;height:48px;font-size:30px;
-    `;
+  position:absolute;${side}:12px;top:50%;
+  transform:translateY(-50%);
+  color:white;
+  background:transparent;
+  border:0;
+  width:48px;height:48px;
+  font-size:38px;
+`;
     return btn;
   }
 
