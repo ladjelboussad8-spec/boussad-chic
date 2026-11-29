@@ -540,7 +540,12 @@ function renderProducts(){
     return `<article class="product">
       <div class="photo" style="position:relative;">
         ${firstImage
-          ?`<img id="product-image-${p.id}" data-index="0" src="${firstImage}" alt="${esc(p.name)}">`
+          ?`<img id="product-image-${p.id}"
+data-index="0"
+src="${firstImage}"
+alt="${esc(p.name)}"
+onclick="openProductImage('${p.id}',Number(this.dataset.index||0))"
+style="cursor:zoom-in;">`
           :'BOUSSAD CHIC'}
 
         ${p.pinned?`
