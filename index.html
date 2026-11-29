@@ -544,15 +544,19 @@ function renderProducts(){
           :'BOUSSAD CHIC'}
 
         ${p.pinned?`
-  <span style="position:absolute;top:12px;right:12px;
-    background:rgba(255,255,255,0.35);
+  <span style="
+    position:absolute;
+    top:12px;
+    right:12px;
+    background:rgba(255,255,255,0.18);
     backdrop-filter:blur(8px);
     -webkit-backdrop-filter:blur(8px);
-    color:#fff;
-filter:grayscale(1) brightness(0) invert(1);
+    color:white;
     padding:10px;
     border-radius:50%;
-    font-size:20px;">📌</span>
+    font-size:23px;
+    text-shadow:0 1px 4px #555;
+  ">📌︎</span>
 `:''}
 
         ${photos.length>1?`
