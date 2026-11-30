@@ -692,11 +692,23 @@ style="cursor:zoom-in;">`
         <div class="muted">المقاسات: ${p.sizes.map(esc).join('، ')}</div>
         <div class="price">${money(p.price)}</div>
         <div class="muted">${stockText}</div>
-        <button class="gold" style="width:100%"
-          ${disabled?'disabled':''}
-          onclick="chooseProduct('${p.id}')">
-          ${disabled?'غير متوفر':'اختيار المنتج'}
-        </button>
+        
+<div style="display:flex;gap:8px">
+  <button class="gold" style="flex:1"
+    ${disabled?'disabled':''}
+    onclick="chooseProduct('${p.id}','order')">
+    ${disabled?'غير متوفر':'اختيار المنتج'}
+  </button>
+
+  <button class="ghost"
+    style="min-width:52px;font-size:20px"
+    ${disabled?'disabled':''}
+    onclick="chooseProduct('${p.id}','cart')"
+    title="إضافة إلى السلة">
+    🛒+
+  </button>
+</div>
+
       </div>
     </article>`;
   }).join('')
@@ -723,17 +735,13 @@ function changeProductImage(id,direction){
   const counter=document.getElementById('image-count-'+id);
   if(counter)counter.textContent=(index+1)+' / '+photos.length;
 }
-
-
 function filterProducts(f,b){
 activeFilter=f;
 document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
 b.classList.add('active');
 renderProducts();
 }
-
-
-function chooseProduct(id){
+function chooseProduct(id,action='order'){
   let p=data.products.find(x=>x.id===id);
   if(!p)return alert('المنتج غير موجود');
 
@@ -741,6 +749,19 @@ function chooseProduct(id){
   if(totalStock<1)return alert('هذا المنتج غير متوفر حالياً');
 
   selectedProduct=p;
+
+  const form=document.getElementById('orderForm');
+  const submitButtons=form.querySelectorAll(
+    'button[type="submit"],input[type="submit"]'
+  );
+
+  submitButtons.forEach(btn=>{
+    if(action==='cart'){
+      btn.style.display='none';
+    }else{
+      btn.style.display='';
+    }
+  });
 
   const getSizeStock=(color,size)=>{
     return Number(
@@ -775,7 +796,13 @@ function chooseProduct(id){
   <div class="cartline">
     <span>المجموع</span>
     <b id="singleProductTotal">${money(p.price)}</b>
-  </div>`;
+  </div>
+  ${action==='cart'?`
+    <button type="button" id="addSelectedToCart"
+      class="gold" style="width:100%;margin-top:12px">
+      🛒 إضافة إلى السلة
+    </button>
+  `:''}`;
 
   const qtyInput=document.getElementById('oQty');
   const colorSelect=document.getElementById('oColor');
@@ -785,14 +812,22 @@ function chooseProduct(id){
   function updateTotal(){
     let q=Number(qtyInput.value)||1;
     let unitPrice=getProductUnitPrice(p,q);
-
     document.getElementById('singleProductPrice').textContent=money(unitPrice)+' للقطعة';
     document.getElementById('singleProductTotal').textContent=money(unitPrice*q);
   }
 
+  function updateSelectedSize(){
+    const stock=getSizeStock(colorSelect.value,sizeSelect.value);
+    availability.textContent=stock<=0?'نفد هذا المقاس':'متوفر';
+    availability.style.color=stock<=0?'#d33':'green';
+    qtyInput.max=stock;
+    qtyInput.value=stock>0?1:0;
+    qtyInput.disabled=stock<=0;
+    updateTotal();
+  }
+
   function updateSizes(){
     const color=colorSelect.value;
-
     sizeSelect.innerHTML=(p.sizes||[]).map(size=>{
       const stock=getSizeStock(color,size);
       return `<option value="${esc(size)}" ${stock<=0?'disabled':''}>
@@ -800,32 +835,18 @@ function chooseProduct(id){
       </option>`;
     }).join('');
 
-    const firstAvailable=(p.sizes||[]).find(size=>getSizeStock(color,size)>0);
+    const firstAvailable=(p.sizes||[]).find(
+      size=>getSizeStock(color,size)>0
+    );
     if(firstAvailable)sizeSelect.value=firstAvailable;
-
     updateSelectedSize();
-  }
-
-  function updateSelectedSize(){
-    const stock=getSizeStock(colorSelect.value,sizeSelect.value);
-
-    availability.textContent=stock<=0?'نفد هذا المقاس':'متوفر';
-    availability.style.color=stock<=0?'#d33':'green';
-
-    qtyInput.max=stock;
-    qtyInput.value=stock>0?1:0;
-    qtyInput.disabled=stock<=0;
-
-    updateTotal();
   }
 
   qtyInput.addEventListener('input',()=>{
     let stock=getSizeStock(colorSelect.value,sizeSelect.value);
     let q=Number(qtyInput.value)||1;
-
     if(q>stock)qtyInput.value=stock;
     if(q<1)qtyInput.value=1;
-
     updateTotal();
   });
 
@@ -834,9 +855,50 @@ function chooseProduct(id){
 
   updateSizes();
 
-  document.getElementById('orderForm').dataset.mode='single';
+  if(action==='cart'){
+    document.getElementById('addSelectedToCart').onclick=()=>{
+      const color=colorSelect.value;
+      const size=sizeSelect.value;
+      const qty=Number(qtyInput.value);
+      const available=getSizeStock(color,size);
+
+      if(qty<1||qty>available){
+        alert('الكمية المطلوبة غير متوفرة لهذا اللون والمقاس');
+        return;
+      }
+
+      const existing=cart.find(x=>
+        x.id===p.id&&x.color===color&&x.size===size
+      );
+
+      if(existing){
+        if(existing.qty+qty>available){
+          alert('الكمية الإجمالية تتجاوز المخزون المتوفر');
+          return;
+        }
+        existing.qty+=qty;
+      }else{
+        cart.push({
+          id:p.id,
+          name:p.name,
+          price:p.price,
+          color,
+          size,
+          qty
+        });
+      }
+
+      renderCart();
+      submitButtons.forEach(btn=>btn.style.display='');
+      closeModal('orderModal');
+      alert('تمت إضافة المنتج إلى السلة 🛒');
+    };
+  }
+
+  form.dataset.mode='single';
   openModal('orderModal');
-  updateDeliveryEstimate();
+
+  if(action==='order')updateDeliveryEstimate();
 }
 
 
