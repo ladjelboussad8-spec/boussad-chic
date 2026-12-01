@@ -199,6 +199,55 @@ details[open] .order-arrow{
     font-size:12px;
   }
   
+.hero-art{
+  position:relative;
+  min-height:300px;
+  padding:25px 16px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-end;
+  gap:16px;
+  overflow:hidden;
+}
+
+.hero-art:before{
+  position:absolute;
+  top:38%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:120px;
+  z-index:0;
+}
+
+.hero-art-label{
+  position:relative;
+  z-index:2;
+  font-size:11px;
+  letter-spacing:4px;
+  color:#c9a96e;
+  text-align:center;
+}
+
+.hero-offer{
+  position:relative;
+  z-index:2;
+  width:100%;
+  border:1px solid #c9a96e;
+  border-radius:14px;
+  padding:13px 10px;
+  background:#111c;
+  color:white;
+  font-size:14px;
+  font-weight:700;
+  line-height:1.9;
+  text-align:center;
+}
+
+.hero-offer div:last-child{
+  color:#c9a96e;
+}
+  
 </style>
 </head>
 <body>
@@ -237,12 +286,12 @@ details[open] .order-arrow{
 <p>اكتشف تشكيلة BOUSSAD CHIC من الأزياء النسائية والرجالية. اختَر القطعة، اللون والمقاس، وسنجهّز طلبك بعناية.</p>
 <button class="gold" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">اكتشف المنتجات</button>
 </div>
-<div class="hero-art" style="flex-direction:column;gap:12px;padding:24px 16px;min-height:240px;text-align:center">
-  <span>BOUSSAD CHIC — ALGERIA</span>
-  <div style="border:1px solid #c9a96e;border-radius:12px;padding:12px;background:#0008;color:#fff;font-size:15px;line-height:1.8;font-weight:700">
-    📦 افتح الطرد وعاين المنتج قبل ما تدفع
-    <br>
-    <span style="color:#c9a96e">إذا ما عجبكش، ما تخلّص والو.</span>
+
+<div class="hero-art">
+  <div class="hero-art-label">BOUSSAD CHIC — ALGERIA</div>
+  <div class="hero-offer">
+    <div>📦 افتح الطرد وعاين المنتج قبل ما تدفع</div>
+    <div>إذا ما عجبكش، ما تخلّص والو.</div>
   </div>
 </div>
 </section>
