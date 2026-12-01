@@ -124,7 +124,9 @@ details[open] .order-arrow{
   transform:rotate(180deg);
 }
   
+
 @media (max-width:600px){
+
   .wrap{
     padding:12px;
   }
@@ -159,8 +161,7 @@ details[open] .order-arrow{
     font-size:13px;
     border-radius:9px;
   }
-}
-  
+
   .hero{
     padding:25px 0 18px;
     gap:12px;
@@ -185,69 +186,63 @@ details[open] .order-arrow{
     padding:10px 13px;
     font-size:14px;
   }
-
   .hero-art{
-    min-height:190px;
-    border-radius:18px;
+    position:relative;
+    height:190px !important;
+    min-height:190px !important;
+    max-height:190px;
+    padding:10px;
+    border-radius:16px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-end;
+    gap:7px;
+    overflow:hidden;
   }
 
+  
   .hero-art:before{
-    font-size:105px;
+    position:absolute;
+    top:35%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    font-size:85px !important;
+    z-index:0;
   }
 
-  .hero-art span{
-    font-size:12px;
+  .hero-art-label{
+    position:relative;
+    z-index:2;
+    font-size:9px;
+    letter-spacing:2px;
+    color:#c9a96e;
+    text-align:center;
   }
+
   
-.hero-art{
-  position:relative;
-  min-height:300px;
-  padding:25px 16px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:flex-end;
-  gap:16px;
-  overflow:hidden;
+  .hero-offer{
+    position:relative;
+    z-index:2;
+    width:90%;
+    max-width:390px;
+    border:1px solid #c9a96e;
+    border-radius:10px;
+    padding:7px 8px;
+    background:#111c;
+    color:white;
+    font-size:11px;
+    font-weight:700;
+    line-height:1.5;
+    text-align:center;
+  }
+
+  .hero-offer div:last-child{
+    color:#c9a96e;
+  }
+
 }
 
-.hero-art:before{
-  position:absolute;
-  top:38%;
-  left:50%;
-  transform:translate(-50%,-50%);
-  font-size:120px;
-  z-index:0;
-}
-
-.hero-art-label{
-  position:relative;
-  z-index:2;
-  font-size:11px;
-  letter-spacing:4px;
-  color:#c9a96e;
-  text-align:center;
-}
-
-.hero-offer{
-  position:relative;
-  z-index:2;
-  width:100%;
-  border:1px solid #c9a96e;
-  border-radius:14px;
-  padding:13px 10px;
-  background:#111c;
-  color:white;
-  font-size:14px;
-  font-weight:700;
-  line-height:1.9;
-  text-align:center;
-}
-
-.hero-offer div:last-child{
-  color:#c9a96e;
-}
-  
 </style>
 </head>
 <body>
