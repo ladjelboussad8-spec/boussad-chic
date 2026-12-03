@@ -920,10 +920,20 @@ function chooseProduct(id,action='order'){
     </div>
 
     <div class="field">
-      <label>عدد القطع</label>
-      <input id="oCount" type="number"
-        min="1" max="${Math.min(totalStock,20)}" value="1">
-    </div>
+  <label>عدد القطع</label>
+  <div style="display:flex;align-items:center;gap:15px">
+    <button type="button" id="countMinus"
+      class="gold">−</button>
+
+    <input id="oCount" type="number"
+      min="1" max="${Math.min(totalStock,20)}"
+      value="1" readonly
+      style="text-align:center;width:90px">
+
+    <button type="button" id="countPlus"
+      class="gold">+</button>
+  </div>
+</div>
 
     <div id="oVariants"></div>
 
