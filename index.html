@@ -2000,6 +2000,7 @@ if(files.length){
 
 
 let image=images[0]||'';
+  alert('وصلنا إلى مرحلة تجهيز المنتج');
   const colorSizeStock={};
 document.querySelectorAll('.size-stock-input').forEach(input=>{
   const color=input.dataset.color;
@@ -2035,6 +2036,7 @@ if(old)data.products=data.products.map(x=>x.id===id?p:x);
 else data.products.unshift(p);
 
 save();
+  alert('وصلنا إلى الحفظ النهائي');
 closeModal('productModal');
 renderAdmin();
 renderProducts();
