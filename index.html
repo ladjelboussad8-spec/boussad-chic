@@ -1050,8 +1050,21 @@ function chooseProduct(id,action='order'){
 
     updatePrice();
   }
+  document.getElementById('countPlus').onclick=()=>{
+  let q=Number(countInput.value)||1;
+  if(q<Math.min(totalStock,20)){
+    countInput.value=q+1;
+    renderRows();
+  }
+};
 
-  countInput.addEventListener('input',renderRows);
+document.getElementById('countMinus').onclick=()=>{
+  let q=Number(countInput.value)||1;
+  if(q>1){
+    countInput.value=q-1;
+    renderRows();
+  }
+};
   renderRows();
 
   if(action==='cart'){
