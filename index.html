@@ -1850,6 +1850,8 @@ document.getElementById('pPrice3').value=p.price3 ?? '';
 document.getElementById('pStock').value=p.stock;
 document.getElementById('pSizes').value=p.sizes.join(', ');
 document.getElementById('pColors').value=p.colors.join(', ');
+document.getElementById('pShowCart').checked =
+  p.showCart !== false;
 document.getElementById('productFormTitle').textContent='تعديل المنتج';
 openModal('productModal');
 }
