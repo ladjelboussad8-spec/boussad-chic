@@ -1833,23 +1833,19 @@ alert('تعذر تحديث حالة الطلب في Firebase. حاول مرة أ
 }
 }
   function openProductForm(){
+  alert('1 - بدأ فتح النموذج');
+
   const modal = document.getElementById('productModal');
+  alert('2 - تم العثور على النافذة: ' + !!modal);
+
   const form = document.getElementById('productForm');
+  alert('3 - تم العثور على الاستمارة: ' + !!form);
 
-  if(!modal || !form){
-    alert('خطأ: نافذة إضافة المنتج غير موجودة');
-    return;
-  }
-
-  form.reset();
-  document.getElementById('editId').value = '';
-  document.getElementById('pShowCart').checked = true;
-  document.getElementById('productFormTitle').textContent = 'إضافة منتج';
+  if(!modal || !form) return;
 
   modal.classList.add('show');
-    alert('حالة النافذة: ' + modal.className);
-  }
-
+  alert('4 - تم فتح النافذة: ' + modal.className);
+}
 function editProduct(id){
 let p=data.products.find(x=>x.id===id);
 document.getElementById('editId').value=id;
