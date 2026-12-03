@@ -837,13 +837,15 @@ style="cursor:zoom-in;">`
     ${disabled?'غير متوفر':'اختيار المنتج'}
   </button>
 
-  <button class="ghost"
-    style="min-width:52px;font-size:20px"
-    ${disabled?'disabled':''}
-    onclick="chooseProduct('${p.id}','cart')"
-    title="إضافة إلى السلة">
-    🛒+
-  </button>
+    ${p.showCart !== false ? `
+    <button class="ghost"
+      style="min-width:52px;font-size:20px"
+      ${disabled?'disabled':''}
+      onclick="chooseProduct('${p.id}','cart')"
+      title="إضافة إلى السلة">
+      🛒+
+    </button>
+  ` : ''}
 </div>
 
       </div>
