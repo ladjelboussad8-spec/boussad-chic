@@ -1613,7 +1613,7 @@ if(t==='overview')updateVisitorStats();
 if(t==='shipping')renderShippingPrices();
 if(t==='monthly')updateMonthlyAnalysis();
 }
-
+  
 function toggleProductPin(id){
   const product=data.products.find(p=>p.id===id);
   if(!product)return;
@@ -1623,6 +1623,16 @@ function toggleProductPin(id){
   save();
   renderProducts();
   renderAdmin();
+}
+  function toggleProductCart(id){
+  const p=data.products.find(x=>x.id===id);
+  if(!p)return;
+
+  p.showCart = p.showCart === false;
+
+  save();
+  renderAdmin();
+  renderProducts();
 }
   
 function renderAdmin(){
