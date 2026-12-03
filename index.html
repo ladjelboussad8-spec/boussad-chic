@@ -1194,17 +1194,29 @@ if(e.target.dataset.mode==='single'){
 }
 
 
-  for(const x of items){
-    let p=data.products.find(p=>p.id===x.id);
-    if(!p){
-      alert('تعذر العثور على أحد المنتجات');
-      return;
-    }
+  
+const productQuantities={};
 
-    x.price=getProductUnitPrice(p,x.qty);
-    x.unitPrice=x.price;
-    x.lineTotal=x.price*x.qty;
+for(const x of items){
+  const p=data.products.find(p=>p.id===x.id);
+  if(!p){
+    alert('المنتج غير موجود');
+    return;
   }
+
+  productQuantities[x.id]=
+    (productQuantities[x.id]||0)+Number(x.qty);
+}
+
+for(const x of items){
+  const p=data.products.find(p=>p.id===x.id);
+  const totalQty=productQuantities[x.id];
+
+  x.price=getProductUnitPrice(p,totalQty);
+  x.unitPrice=x.price;
+  x.lineTotal=x.price*x.qty;
+}
+
 
   let wilaya=document.getElementById('cWilaya').value;
   let deliveryType=document.getElementById('cDeliveryType').value;
