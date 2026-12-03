@@ -399,7 +399,12 @@ details[open] .order-arrow{
 <div class="dialog">
 <div class="dialog-head"><h3 id="productFormTitle">إضافة منتج</h3><button class="x" onclick="closeModal('productModal')">✕</button></div>
 <form id="productForm">
-<input type="hidden" id="editId">
+<div class="field">
+  <label style="display:flex;align-items:center;gap:10px">
+    <input type="checkbox" id="pShowCart" checked>
+    إظهار زر إضافة إلى سلة المشتريات 🛒
+  </label>
+</div>
 <div class="row">
 <div class="field"><label>اسم المنتج</label><input id="pName" required></div>
 <div class="field"><label>نوع المنتج</label><select id="pType"><option>نساء</option><option>رجال</option></select></div>
