@@ -837,6 +837,7 @@ style="cursor:zoom-in;">`
     ${disabled?'غير متوفر':'اختيار المنتج'}
   </button>
 
+  ${p.showCart !== false ? `
   <button class="ghost"
     style="min-width:52px;font-size:20px"
     ${disabled?'disabled':''}
@@ -844,6 +845,7 @@ style="cursor:zoom-in;">`
     title="إضافة إلى السلة">
     🛒+
   </button>
+` : ''}
 </div>
 
       </div>
