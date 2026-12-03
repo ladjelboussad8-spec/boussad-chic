@@ -1635,6 +1635,7 @@ document.getElementById('stats').innerHTML=`
 document.getElementById('recentOrders').innerHTML=
 data.orders.filter(o=>o.status==='جديد').slice(0,5).map(orderRow).join('')
 ||'<div class="empty">لا توجد طلبات جديدة.</div>';
+
 document.getElementById('adminProducts').innerHTML=
 data.products.map(p=>`
 <div class="cartline">
@@ -1644,15 +1645,20 @@ data.products.map(p=>`
     ${p.pinned?'<div class="small">📌 هذا المنتج مثبت في أعلى المتجر</div>':''}
   </div>
   <div class="actions">
+
+    <button class="ghost" onclick="toggleProductCart('${p.id}')">
+      ${p.showCart !== false ? '🚫 إخفاء السلة' : '🛒 إظهار السلة'}
+    </button>
+
     <button class="ghost" onclick="toggleProductPin('${p.id}')">
       ${p.pinned?'إلغاء التثبيت':'📌 تثبيت'}
     </button>
+
     <button class="ghost" onclick="editProduct('${p.id}')">تعديل</button>
     <button class="danger" onclick="deleteProduct('${p.id}')">حذف</button>
   </div>
 </div>
 `).join('')||'<div class="empty">لا توجد منتجات.</div>';
-
 
 const activeOrders=data.orders.filter(o=>o.status!=='تم التسليم'&&o.status!=='ملغي');
 const deliveredOrders=data.orders.filter(o=>o.status==='تم التسليم');
