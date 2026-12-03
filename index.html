@@ -1148,11 +1148,25 @@ document.getElementById('orderForm').onsubmit=async e=>{
   }
 
   let items;
+if(e.target.dataset.mode==='single'){
+  const rows=[
+    ...document.querySelectorAll('#oVariants .variant-row')
+  ];
 
-  if(e.target.dataset.mode==='single'){
-    let q=Number(document.getElementById('oQty').value);
-    const color=document.getElementById('oColor').value;
-    const size=document.getElementById('oSize').value;
+  const counts={};
+
+  for(const row of rows){
+    const color=row.querySelector('.variant-color').value;
+    const size=row.querySelector('.variant-size').value;
+    const key=color+'||'+size;
+
+    counts[key]=(counts[key]||0)+1;
+  }
+
+  items=[];
+
+  for(const key in counts){
+    const [color,size]=key.split('||');
 
     const available=Number(
       selectedProduct.colorSizeStock?.[color]?.[size] ??
@@ -1160,22 +1174,25 @@ document.getElementById('orderForm').onsubmit=async e=>{
       0
     );
 
-    if(q<1||q>available){
-      alert('الكمية المطلوبة غير متوفرة لهذا اللون والمقاس');
+    if(counts[key]>available){
+      alert('المخزون غير كافٍ للون والمقاس: '+color+' / '+size);
       return;
     }
 
-    items=[{
+    items.push({
       id:selectedProduct.id,
       name:selectedProduct.name,
       price:selectedProduct.price,
       color,
       size,
-      qty:q
-    }];
-  }else{
-    items=cart.map(x=>({...x}));
+      qty:counts[key]
+    });
   }
+
+}else{
+  items=cart.map(x=>({...x}));
+}
+
 
   for(const x of items){
     let p=data.products.find(p=>p.id===x.id);
