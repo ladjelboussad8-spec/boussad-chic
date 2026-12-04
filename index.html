@@ -966,33 +966,80 @@ function chooseProduct(id,action='order'){
       money(unitPrice*q);
   }
 
-  function updateRow(row){
-    const colorSelect=row.querySelector('.variant-color');
-    const sizeSelect=row.querySelector('.variant-size');
-    const availability=row.querySelector('.variant-availability');
+function updateRow(row){
+  const colorSelect=row.querySelector('.variant-color');
+  const sizeSelect=row.querySelector('.variant-size');
+  const availability=row.querySelector('.variant-availability');
 
-    const color=colorSelect.value;
-    const oldSize=sizeSelect.value;
+  const color=colorSelect.value;
+  const oldSize=sizeSelect.value;
 
-    sizeSelect.innerHTML=sizes.map(size=>{
-      const stock=getSizeStock(color,size);
-      return `<option value="${esc(size)}"
-        ${stock<=0?'disabled':''}>
-        ${esc(size)} ${stock<=0?'(نفد المخزون)':''}
-      </option>`;
-    }).join('');
+  sizeSelect.innerHTML=sizes.map(size=>{
+    const stock=getSizeStock(color,size);
+    return `<option value="${esc(size)}"
+      ${stock<=0?'disabled':''}>
+      ${esc(size)}
+    </option>`;
+  }).join('');
 
-    if(sizes.includes(oldSize)&&getSizeStock(color,oldSize)>0){
-      sizeSelect.value=oldSize;
-    }else{
-      const first=sizes.find(s=>getSizeStock(color,s)>0);
-      if(first)sizeSelect.value=first;
-    }
-
-    const stock=getSizeStock(color,sizeSelect.value);
-    availability.textContent=stock>0?'متوفر':'نفد هذا المقاس';
-    availability.style.color=stock>0?'green':'#d33';
+  if(sizes.includes(oldSize)&&getSizeStock(color,oldSize)>0){
+    sizeSelect.value=oldSize;
+  }else{
+    const first=sizes.find(s=>getSizeStock(color,s)>0);
+    sizeSelect.value=first||'';
   }
+
+  const colorButtons=row.querySelector('.color-options');
+  const sizeButtons=row.querySelector('.size-options');
+
+  colorButtons.innerHTML=colors.map(c=>`
+    <button type="button"
+      class="variant-choice"
+      style="background:${c===color?'#222':'white'};
+      color:${c===color?'white':'#222'};
+      border:2px solid ${c===color?'#222':'#ddd'};
+      border-radius:14px;padding:12px 18px;font-size:17px"
+      data-value="${esc(c)}">
+      ${esc(c)}
+    </button>
+  `).join('');
+
+  colorButtons.querySelectorAll('button').forEach(btn=>{
+    btn.onclick=()=>{
+      colorSelect.value=btn.dataset.value;
+      updateRow(row);
+    };
+  });
+
+  sizeButtons.innerHTML=sizes.map(s=>{
+    const stock=getSizeStock(color,s);
+    const selected=sizeSelect.value===s;
+
+    return `<button type="button"
+      ${stock<=0?'disabled':''}
+      style="min-width:65px;padding:12px 15px;
+      border-radius:14px;font-size:18px;
+      background:${selected?'#222':'white'};
+      color:${selected?'white':'#222'};
+      border:2px solid ${selected?'#222':'#ddd'};
+      opacity:${stock<=0?'.35':'1'}">
+      ${esc(s)}
+    </button>`;
+  }).join('');
+
+  sizeButtons.querySelectorAll('button').forEach((btn,i)=>{
+    btn.onclick=()=>{
+      const s=sizes[i];
+      if(getSizeStock(color,s)<=0)return;
+      sizeSelect.value=s;
+      updateRow(row);
+    };
+  });
+
+  const stock=getSizeStock(color,sizeSelect.value);
+  availability.textContent=stock>0?'متوفر':'نفد هذا المقاس';
+  availability.style.color=stock>0?'green':'#d33';
+}
 
   function renderRows(){
     let count=Number(countInput.value)||1;
@@ -1011,24 +1058,32 @@ function chooseProduct(id,action='order'){
       row.className='variant-row';
       row.style.cssText='border:1px solid #8885;border-radius:10px;padding:10px;margin:10px 0';
 
-      row.innerHTML=`
-        <b>القطعة ${i+1}</b>
-        <div class="row">
-          <div class="field">
-            <label>اللون</label>
-            <select class="variant-color">
-              ${colors.map(c=>`
-                <option value="${esc(c)}">${esc(c)}</option>
-              `).join('')}
-            </select>
-          </div>
-          <div class="field">
-            <label>المقاس</label>
-            <select class="variant-size"></select>
-            <div class="small variant-availability"></div>
-          </div>
-        </div>
-      `;
+      row.innerHTML=
+`
+<b>القطعة ${i+1}</b>
+
+<div class="field">
+  <label>المقاس</label>
+  <select class="variant-size" style="display:none"></select>
+  <div class="size-options"
+    style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px">
+  </div>
+  <div class="small variant-availability"></div>
+</div>
+
+<div class="field">
+  <label>اللون</label>
+  <select class="variant-color" style="display:none">
+    ${colors.map(c=>`
+      <option value="${esc(c)}">${esc(c)}</option>
+    `).join('')}
+  </select>
+  <div class="color-options"
+    style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px">
+  </div>
+</div>
+`;
+
 
       variants.append(row);
 
