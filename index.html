@@ -1054,7 +1054,7 @@ function updateRow(row){
 
   function renderRows(){
     let count=Number(countInput.value)||1;
-    count=Math.max(1,Math.min(count,Math.min(totalStock,20)));
+    count=Math.max(1,Math.min(count,maxAllowed));
     countInput.value=count;
 
     const oldRows=[...variants.querySelectorAll('.variant-row')];
@@ -1120,7 +1120,7 @@ function updateRow(row){
   }
   document.getElementById('countPlus').onclick=()=>{
   let q=Number(countInput.value)||1;
-  if(q<Math.min(totalStock,20)){
+  if(q<maxAllowed){
     countInput.value=q+1;
     renderRows();
   }
