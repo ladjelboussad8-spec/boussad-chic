@@ -1283,7 +1283,25 @@ if(e.target.dataset.mode==='single'){
   items=cart.map(x=>({...x}));
 }
 
+const totalsByProduct={};
 
+for(const x of items){
+  totalsByProduct[x.id]=(totalsByProduct[x.id]||0)+Number(x.qty||0);
+}
+
+for(const id in totalsByProduct){
+  const p=data.products.find(p=>p.id===id);
+  if(!p)continue;
+
+  const max=Number(p.maxOrder)>0
+    ? Number(p.maxOrder)
+    : Number(p.stock);
+
+  if(totalsByProduct[id]>max){
+    alert('الحد الأقصى لطلب '+p.name+' هو '+max+' قطع');
+    return;
+  }
+}
   
 const productQuantities={};
 
