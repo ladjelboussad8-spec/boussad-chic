@@ -469,8 +469,25 @@ details[open] .order-arrow{
 <div class="field"><label>الاسم واللقب</label><input id="cName" required></div>
 <div class="field"><label>رقم الهاتف</label><input id="cPhone" type="tel" required></div>
 </div>
-<div class="field"><label>شركة التوصيل</label><select id="cCarrier" required><option value="">اختر شركة التوصيل</option></select></div>
-<div class="field"><label>نوع التوصيل</label><select id="cDeliveryType" required><option value="">اختر طريقة التوصيل</option><option value="المنزل">التوصيل إلى المنزل</option><option value="المكتب">التوصيل إلى المكتب</option></select></div>
+<div class="field">
+  <label>شركة التوصيل</label>
+  <div id="carrierChoices" class="delivery-cards"></div>
+  <input type="hidden" id="cCarrier" required>
+</div>
+<div class="field">
+  <label>نوع التوصيل</label>
+  <div class="delivery-cards">
+    <button type="button" class="delivery-card"
+      onclick="selectDeliveryType('المنزل',this)">
+      🏠 التوصيل إلى المنزل
+    </button>
+    <button type="button" class="delivery-card"
+      onclick="selectDeliveryType('المكتب',this)">
+      🏢 التوصيل إلى المكتب
+    </button>
+  </div>
+  <input type="hidden" id="cDeliveryType" required>
+</div>
 <div class="field"><label>العنوان بالتفصيل (عنوان المنزل أو المكتب)</label><input id="cAddress" required></div>
 <div class="row">
 <div class="field"><label>الولاية</label><select id="cWilaya" required><option value="">اختر الولاية</option></select></div>
