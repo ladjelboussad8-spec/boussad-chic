@@ -581,22 +581,43 @@ function money(n){return Number(n).toLocaleString('fr-DZ')+' دج'}
 function esc(s){
 return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
+function selectCarrier(value,button){
+  document.getElementById('cCarrier').value=value;
 
+  document.querySelectorAll('#carrierChoices .delivery-card')
+    .forEach(b=>b.classList.remove('selected'));
+
+  button.classList.add('selected');
+
+  document.getElementById('cCarrier')
+    .dispatchEvent(new Event('change'));
+}
 function refreshCarrierSelects(){
-const admin=document.getElementById('adminShippingCarrier');
-const customer=document.getElementById('cCarrier');
+  const admin=document.getElementById('adminShippingCarrier');
+  const customer=document.getElementById('cCarrier');
 
-if(admin){
-const selected=admin.value;
-admin.innerHTML=data.shippingCarriers.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
-if(data.shippingCarriers.includes(selected))admin.value=selected;
-}
+  if(admin){
+    const selected=admin.value;
+    admin.innerHTML=data.shippingCarriers.map(c=>
+      `<option value="${esc(c)}">${esc(c)}</option>`
+    ).join('');
+    if(data.shippingCarriers.includes(selected))admin.value=selected;
+  }
 
-if(customer){
-const selected=customer.value;
-customer.innerHTML='<option value="">اختر شركة التوصيل</option>'+data.shippingCarriers.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
-if(data.shippingCarriers.includes(selected))customer.value=selected;
-}
+  if(customer){
+    const selected=customer.value;
+    const choices=document.getElementById('carrierChoices');
+
+    if(choices){
+      choices.innerHTML=data.shippingCarriers.map(c=>`
+        <button type="button"
+          class="delivery-card ${selected===c?'selected':''}"
+          onclick="selectCarrier('${esc(c)}',this)">
+          🚚 ${esc(c)}
+        </button>
+      `).join('');
+    }
+  }
 }
 
 function addShippingCarrier(){
