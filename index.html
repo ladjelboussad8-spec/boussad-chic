@@ -892,6 +892,11 @@ function chooseProduct(id,action='order'){
   if(!p)return alert('المنتج غير موجود');
 
   const totalStock=Number(p.stock)||0;
+  const maxAllowed=Math.min(
+  totalStock,
+  Number(p.maxOrder)>0 ? Number(p.maxOrder) : totalStock,
+  20
+);
   if(totalStock<1)return alert('هذا المنتج غير متوفر حالياً');
 
   selectedProduct=p;
