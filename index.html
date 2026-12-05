@@ -242,7 +242,29 @@ details[open] .order-arrow{
   }
 
 }
+.delivery-cards{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-top:10px;
+}
 
+.delivery-card{
+  padding:16px 8px;
+  border:2px solid #ccc;
+  border-radius:12px;
+  background:transparent;
+  color:inherit;
+  font-size:15px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.delivery-card.selected{
+  border-color:#b8860b;
+  background:rgba(184,134,11,.12);
+  font-weight:bold;
+}
 </style>
 </head>
 <body>
@@ -643,7 +665,20 @@ office:office===''?'':Math.round(Number(office))
 data.shippingPrices[carrier]=next;
 if(save())alert('تم حفظ أسعار '+carrier+' لجميع الولايات بنجاح.');
 }
+function selectDeliveryType(value,button){
+  document.getElementById('cDeliveryType').value=value;
 
+  document.querySelectorAll('.delivery-card').forEach(b=>{
+    if(b.closest('.field').querySelector('#cDeliveryType')){
+      b.classList.remove('selected');
+    }
+  });
+
+  button.classList.add('selected');
+
+  document.getElementById('cDeliveryType')
+    .dispatchEvent(new Event('change'));
+}
 function updateDeliveryEstimate(){
 let w=document.getElementById('cWilaya')?.value;
 let t=document.getElementById('cDeliveryType')?.value;
