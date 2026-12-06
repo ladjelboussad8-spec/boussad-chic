@@ -1788,10 +1788,9 @@ function adminTab(t,b){
 document.querySelectorAll('.side button').forEach(x=>x.classList.remove('active'));
 b.classList.add('active');
 
-['monthly','overview','products','orders','shipping'].forEach(x=>{
+['monthly','overview','products','orders','sponsored','shipping'].forEach(x=>{
 document.getElementById('tab-'+x).classList.toggle('hidden',x!==t);
 });
-
 renderAdmin();
 
 if(t==='overview')updateVisitorStats();
@@ -1871,7 +1870,21 @@ ${deliveredOrders.map(o=>orderRow(o,true)).join('')||'<div class="empty">لا ت
 <h3>الطلبات الملغاة (${cancelledOrders.length})</h3>
 ${cancelledOrders.map(o=>orderRow(o,true)).join('')||'<div class="empty">لا توجد طلبات ملغاة.</div>'}
 `;
+const sponsoredSelect = document.getElementById('sponsoredProduct');
 
+if (sponsoredSelect) {
+  const selected = sponsoredSelect.value;
+
+  sponsoredSelect.innerHTML =
+    '<option value="">اختر المنتج</option>' +
+    data.products.map(p =>
+      `<option value="${p.id}">${esc(p.name)}</option>`
+    ).join('');
+
+  if (data.products.some(p => p.id === selected)) {
+    sponsoredSelect.value = selected;
+  }
+}
 renderShippingPrices();
 updateMonthlyAnalysis();
 }
