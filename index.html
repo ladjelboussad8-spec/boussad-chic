@@ -2989,7 +2989,7 @@ window.firebaseCreateOrder=async(order)=>{
 onAuthStateChanged(auth,async user=>{
 try{
 await loadStoreConfig();
-
+await window.renderSponsoredGallery?.();
 if(user?.uid===ADMIN_UID){
 await deleteExpiredCancelledOrders();
 await updateVisitorStats();
