@@ -393,6 +393,29 @@ details[open] .order-arrow{
 <div id="adminProducts"></div>
 </div>
 <div id="tab-orders" class="hidden"><h3>طلبات الزبائن</h3><div id="adminOrders"></div></div>
+<div id="tab-sponsored" class="hidden">
+  <div class="admin-top">
+    <h3>إدارة المنتجات الممولة</h3>
+  </div>
+
+  <div class="field">
+    <label>اختر المنتج</label>
+    <select id="sponsoredProduct"></select>
+  </div>
+
+  <div class="field">
+    <label>صور المنتج (8 صور كحد أقصى)</label>
+    <input id="sponsoredImages" type="file"
+      accept="image/*" multiple>
+  </div>
+
+  <button class="gold" type="button"
+    onclick="saveSponsoredProduct()">
+    حفظ المنتج الممول
+  </button>
+
+  <div id="adminSponsoredProducts"></div>
+</div>
 <div id="tab-shipping" class="hidden">
 <h3>إدارة شركات التوصيل وأسعارها</h3>
 <p class="small">أضف أو احذف شركات التوصيل وقتما تشاء، ثم أدخل سعر المنزل والمكتب لكل ولاية بالدينار الجزائري.</p>
