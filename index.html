@@ -265,6 +265,34 @@ details[open] .order-arrow{
   background:rgba(184,134,11,.12);
   font-weight:bold;
 }
+.sponsored-gallery{
+  display:flex;
+  gap:12px;
+  overflow-x:auto;
+  padding:15px 5px 20px;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+
+.sponsored-gallery::-webkit-scrollbar{
+  display:none;
+}
+
+.sponsored-slide{
+  flex:0 0 88%;
+  scroll-snap-align:center;
+  overflow:hidden;
+  border-radius:16px;
+  background:var(--panel);
+}
+
+.sponsored-slide img{
+  display:block;
+  width:100%;
+  height:clamp(260px,65vw,520px);
+  object-fit:contain;
+}
 </style>
 </head>
 <body>
@@ -312,6 +340,7 @@ details[open] .order-arrow{
   </div>
 </div>
 </section>
+<div id="sponsoredGallery" class="hidden"></div>
 <div class="toolbar" id="catalog">
 <div><div class="eyebrow">THE COLLECTION</div><h2 style="margin:7px 0">تسوّق التشكيلة</h2></div>
 <div class="filters">
@@ -861,8 +890,41 @@ function openProductImage(productId,startIndex=0){
   overlay.append(img,prev,next,count,close);
   document.body.append(overlay);
 }
+async function renderSponsoredGallery(){
+  const box=document.getElementById('sponsoredGallery');
+  if(!box)return;
 
+  try{
+    const items=await window.firebaseGetSponsored();
 
+    const images=items
+      .filter(item=>item.visible!==false)
+      .flatMap(item=>item.images||[]);
+
+    if(!images.length){
+      box.innerHTML='';
+      box.classList.add('hidden');
+      return;
+    }
+
+    box.innerHTML=`
+      <div class="sponsored-gallery">
+        ${images.map(src=>`
+          <div class="sponsored-slide">
+            <img src="${src}" alt="صورة منتج">
+          </div>
+        `).join('')}
+      </div>
+    `;
+
+    box.classList.remove('hidden');
+
+  }catch(error){
+    console.error('Sponsored gallery error:',error);
+    box.innerHTML='';
+    box.classList.add('hidden');
+  }
+}
 function renderProducts(){
   let list=data.products
     .filter(p=>activeFilter==='all'||p.type===activeFilter)
@@ -1796,6 +1858,7 @@ renderAdmin();
 if(t==='overview')updateVisitorStats();
 if(t==='shipping')renderShippingPrices();
 if(t==='monthly')updateMonthlyAnalysis();
+if(t==='sponsored')renderSponsoredAdmin();
 }
   
 function toggleProductPin(id){
