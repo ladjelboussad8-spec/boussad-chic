@@ -894,13 +894,7 @@ async function renderSponsoredGallery(){
   const box=document.getElementById('sponsoredGallery');
   if(!box)return;
 
-  try{
-    const items=await window.firebaseGetSponsored();
-
-    const images=items
-      .filter(item=>item.visible!==false)
-      .flatMap(item=>item.images||[]);
-
+  function showImages(images){
     if(!images.length){
       box.innerHTML='';
       box.classList.add('hidden');
@@ -918,11 +912,42 @@ async function renderSponsoredGallery(){
     `;
 
     box.classList.remove('hidden');
+  }
+
+  // عرض الصور المحفوظة في الهاتف فورًا
+  let cached=[];
+
+  try{
+    cached=JSON.parse(
+      localStorage.getItem('boussadSponsoredImages')||'[]'
+    );
+  }catch(e){}
+
+  if(cached.length){
+    showImages(cached);
+  }
+
+  // جلب أحدث الصور من Firebase
+  try{
+    const items=await window.firebaseGetSponsored();
+
+    const images=items
+      .filter(item=>item.visible!==false)
+      .flatMap(item=>item.images||[]);
+
+    localStorage.setItem(
+      'boussadSponsoredImages',
+      JSON.stringify(images)
+    );
+
+    showImages(images);
 
   }catch(error){
     console.error('Sponsored gallery error:',error);
-    box.innerHTML='';
-    box.classList.add('hidden');
+
+    if(!cached.length){
+      showImages([]);
+    }
   }
 }
 function renderProducts(){
