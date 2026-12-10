@@ -901,29 +901,29 @@ async function renderSponsoredGallery(){
       return;
     }
 
-    box.innerHTML=`
-      <div class="sponsored-gallery">
-        ${items.flatMap(item=>
-          (item.images||[]).map(src=>`
+    box.innerHTML=items.map(item=>`
+      <div class="sponsored-product">
+        <div class="sponsored-gallery">
+          ${(item.images||[]).map(src=>`
             <div class="sponsored-slide">
               <img src="${src}" alt="صورة منتج">
-              <button
-                type="button"
-                class="gold"
-                style="width:100%;margin-top:10px"
-                onclick="chooseProduct('${item.productId}','single')">
-                🛒 اطلب الآن
-              </button>
             </div>
-          `)
-        ).join('')}
+          `).join('')}
+        </div>
+
+        <button
+          type="button"
+          class="gold"
+          style="width:100%;margin:0 0 20px"
+          onclick="chooseProduct('${item.productId}','single')">
+          🛒 اطلب الآن
+        </button>
       </div>
-    `;
+    `).join('');
 
     box.classList.remove('hidden');
   }
 
-  // عرض الصور المحفوظة في الهاتف فورًا
   let cached=[];
 
   try{
@@ -936,7 +936,6 @@ async function renderSponsoredGallery(){
     showItems(cached);
   }
 
-  // جلب أحدث الصور من Firebase
   try{
     const items=await window.firebaseGetSponsored();
 
@@ -953,21 +952,15 @@ async function renderSponsoredGallery(){
         'boussadSponsoredImages',
         JSON.stringify(visibleItems)
       );
-    }catch(e){
-      console.warn('تعذر حفظ النسخة المؤقتة للصور',e);
-    }
+    }catch(e){}
 
     showItems(visibleItems);
 
   }catch(error){
     console.error('Sponsored gallery error:',error);
-
-    if(!cached.length){
-      showItems([]);
-    }
+    if(!cached.length)showItems([]);
   }
 }
-
 function renderProducts(){
   let list=data.products
     .filter(p=>activeFilter==='all'||p.type===activeFilter)
