@@ -894,8 +894,8 @@ async function renderSponsoredGallery(){
   const box=document.getElementById('sponsoredGallery');
   if(!box)return;
 
-  function showImages(images){
-    if(!images.length){
+  function showItems(items){
+    if(!items.length){
       box.innerHTML='';
       box.classList.add('hidden');
       return;
@@ -903,11 +903,20 @@ async function renderSponsoredGallery(){
 
     box.innerHTML=`
       <div class="sponsored-gallery">
-        ${images.map(src=>`
-          <div class="sponsored-slide">
-            <img src="${src}" alt="صورة منتج">
-          </div>
-        `).join('')}
+        ${items.flatMap(item=>
+          (item.images||[]).map(src=>`
+            <div class="sponsored-slide">
+              <img src="${src}" alt="صورة منتج">
+              <button
+                type="button"
+                class="gold"
+                style="width:100%;margin-top:10px"
+                onclick="chooseProduct('${item.productId}','single')">
+                🛒 اطلب الآن
+              </button>
+            </div>
+          `)
+        ).join('')}
       </div>
     `;
 
@@ -923,33 +932,42 @@ async function renderSponsoredGallery(){
     );
   }catch(e){}
 
-  if(cached.length){
-    showImages(cached);
+  if(cached.length && typeof cached[0]==='object'){
+    showItems(cached);
   }
 
   // جلب أحدث الصور من Firebase
   try{
     const items=await window.firebaseGetSponsored();
 
-    const images=items
+    const visibleItems=items
       .filter(item=>item.visible!==false)
-      .flatMap(item=>item.images||[]);
+      .map(item=>({
+        productId:item.id,
+        images:item.images||[]
+      }))
+      .filter(item=>item.images.length);
 
-    localStorage.setItem(
-      'boussadSponsoredImages',
-      JSON.stringify(images)
-    );
+    try{
+      localStorage.setItem(
+        'boussadSponsoredImages',
+        JSON.stringify(visibleItems)
+      );
+    }catch(e){
+      console.warn('تعذر حفظ النسخة المؤقتة للصور',e);
+    }
 
-    showImages(images);
+    showItems(visibleItems);
 
   }catch(error){
     console.error('Sponsored gallery error:',error);
 
     if(!cached.length){
-      showImages([]);
+      showItems([]);
     }
   }
 }
+
 function renderProducts(){
   let list=data.products
     .filter(p=>activeFilter==='all'||p.type===activeFilter)
