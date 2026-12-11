@@ -622,6 +622,74 @@ const wilayas=['أدرار','الشلف','الأغواط','أم البواقي',
 
 document.getElementById('cWilaya').innerHTML+=[...wilayas].map(x=>`<option>${x}</option>`).join('');
 
+let communesList = [];
+
+function updateCityOptions(){
+  const wilaya = document.getElementById('cWilaya').value;
+  const city = document.getElementById('cCity');
+
+  const wilayaIndex = wilayas.indexOf(wilaya);
+
+  if(wilayaIndex < 0){
+    city.innerHTML = '<option value="">اختر البلدية</option>';
+    return;
+  }
+
+  const code = wilayaIndex + 1;
+
+  const names = communesList
+    .filter(x => Number(x.wilayaCode) === code)
+    .map(x => x.nameAr)
+    .sort((a,b) => a.localeCompare(b,'ar'));
+
+  city.innerHTML =
+    '<option value="">اختر البلدية</option>' +
+    names.map(x => `<option value="${x}">${x}</option>`).join('');
+}
+
+async function loadCommunesList(){
+  const city = document.getElementById('cCity');
+
+  try{
+    const cached = localStorage.getItem('boussadCommunes58');
+
+    if(cached){
+      communesList = JSON.parse(cached);
+      updateCityOptions();
+      return;
+    }
+  }catch(e){}
+
+  try{
+    const response = await fetch(
+      'https://raw.githubusercontent.com/DZBuild-com/dzship/main/data/communes.json'
+    );
+
+    if(!response.ok) throw new Error('فشل تحميل البلديات');
+
+    communesList = await response.json();
+
+    try{
+      localStorage.setItem(
+        'boussadCommunes58',
+        JSON.stringify(communesList)
+      );
+    }catch(e){}
+
+    updateCityOptions();
+
+  }catch(error){
+    console.error(error);
+    city.innerHTML =
+      '<option value="">تعذر تحميل البلديات</option>';
+  }
+}
+
+document.getElementById('cWilaya')
+  .addEventListener('change',updateCityOptions);
+
+loadCommunesList();
+
 function save(){
 try{
 localStorage.setItem(KEY,JSON.stringify(data));
