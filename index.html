@@ -1144,34 +1144,46 @@ async function renderSponsoredGallery(){
       return;
     }
 
-    box.innerHTML=items.map(item=>`
-      <div class="sponsored-product">
+    
+box.innerHTML=items.map(item=>{
+  const product=data.products.find(p=>p.id===item.productId);
+  if(!product)return '';
 
-        <img
-          class="sponsored-main-image"
-          src="${item.images[0]}"
-          alt="صورة المنتج">
+  return `
+    <div class="sponsored-product">
 
-        <div class="sponsored-thumbnails">
-          ${item.images.map((src,i)=>`
-            <button
-              type="button"
-              class="sponsored-thumb ${i===0?'selected':''}"
-              onclick="selectSponsoredImage(this)">
-              <img src="${src}" alt="صورة مصغرة">
-            </button>
-          `).join('')}
+      <div class="sponsored-product-info">
+        <h3 class="sponsored-product-name">
+          ${esc(product.name)}
+        </h3>
+
+        <div class="sponsored-product-price">
+          ${money(Number(product.price)||0)}
         </div>
-
-        <button
-          type="button"
-          class="gold sponsored-order-button"
-          onclick="chooseProduct('${item.productId}','single')">
-          🛒 اطلب الآن
-        </button>
-
       </div>
-    `).join('');
+
+      <img class="sponsored-main-image"
+        src="${item.images[0]}" alt="صورة المنتج">
+
+      <div class="sponsored-thumbnails">
+        ${item.images.map((src,i)=>`
+          <button type="button"
+            class="sponsored-thumb ${i===0?'selected':''}"
+            onclick="selectSponsoredImage(this)">
+            <img src="${src}" alt="صورة مصغرة">
+          </button>
+        `).join('')}
+      </div>
+
+      <button type="button" class="gold sponsored-order-button"
+        onclick="chooseProduct('${item.productId}','single')">
+        🛒 اطلب الآن
+      </button>
+
+    </div>
+  `;
+}).join('');
+
 
     box.classList.remove('hidden');
   }
