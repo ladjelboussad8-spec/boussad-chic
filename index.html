@@ -1135,7 +1135,33 @@ function selectSponsoredImage(button){
 
   button.classList.add('selected');
 }
+document.addEventListener('touchstart',function(e){
+  if(!e.target.classList.contains('sponsored-main-image'))return;
+  e.target.dataset.touchStartX=e.touches[0].clientX;
+},{passive:true});
 
+document.addEventListener('touchend',function(e){
+  const img=e.target;
+  if(!img.classList.contains('sponsored-main-image'))return;
+
+  const start=Number(img.dataset.touchStartX);
+  const end=e.changedTouches[0].clientX;
+  const diff=end-start;
+
+  if(Math.abs(diff)<50)return;
+
+  const card=img.closest('.sponsored-product');
+  const thumbs=[...card.querySelectorAll('.sponsored-thumb')];
+  let index=thumbs.findIndex(x=>x.classList.contains('selected'));
+
+  if(diff<0) index++;
+  else index--;
+
+  if(index<0)index=thumbs.length-1;
+  if(index>=thumbs.length)index=0;
+
+  selectSponsoredImage(thumbs[index]);
+},{passive:true});
 async function renderSponsoredGallery(){
   const box=document.getElementById('sponsoredGallery');
   if(!box)return;
