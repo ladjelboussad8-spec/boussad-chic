@@ -963,6 +963,24 @@ function openProductImage(productId,startIndex=0){
   overlay.append(img,prev,next,count,close);
   document.body.append(overlay);
 }
+
+function selectSponsoredImage(button){
+  const card=button.closest('.sponsored-product');
+  if(!card)return;
+
+  const main=card.querySelector('.sponsored-main-image');
+  const thumb=button.querySelector('img');
+
+  if(!main||!thumb)return;
+
+  main.src=thumb.src;
+
+  card.querySelectorAll('.sponsored-thumb')
+    .forEach(x=>x.classList.remove('selected'));
+
+  button.classList.add('selected');
+}
+
 async function renderSponsoredGallery(){
   const box=document.getElementById('sponsoredGallery');
   if(!box)return;
@@ -976,21 +994,30 @@ async function renderSponsoredGallery(){
 
     box.innerHTML=items.map(item=>`
       <div class="sponsored-product">
-        <div class="sponsored-gallery">
-          ${(item.images||[]).map(src=>`
-            <div class="sponsored-slide">
-              <img src="${src}" alt="صورة منتج">
-            </div>
+
+        <img
+          class="sponsored-main-image"
+          src="${item.images[0]}"
+          alt="صورة المنتج">
+
+        <div class="sponsored-thumbnails">
+          ${item.images.map((src,i)=>`
+            <button
+              type="button"
+              class="sponsored-thumb ${i===0?'selected':''}"
+              onclick="selectSponsoredImage(this)">
+              <img src="${src}" alt="صورة مصغرة">
+            </button>
           `).join('')}
         </div>
 
         <button
           type="button"
-          class="gold"
-          style="width:100%;margin:0 0 20px"
+          class="gold sponsored-order-button"
           onclick="chooseProduct('${item.productId}','single')">
-           اطلب الآن
+          🛒 اطلب الآن
         </button>
+
       </div>
     `).join('');
 
@@ -1034,6 +1061,7 @@ async function renderSponsoredGallery(){
     if(!cached.length)showItems([]);
   }
 }
+
 function renderProducts(){
   let list=data.products
     .filter(p=>activeFilter==='all'||p.type===activeFilter)
